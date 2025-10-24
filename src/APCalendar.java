@@ -3,7 +3,12 @@ public class APCalendar
     /** Returns true if year is a leap year and false otherwise. */
     private static boolean isLeapYear(int year)
     {
-        /* implementation not shown */
+        int yearValue = year % 4;
+        return false;
+        if (yearValue == 0)
+        {
+            return true;
+        }
     }
 
     /** Returns the number of leap years between year1 and year2, inclusive.
