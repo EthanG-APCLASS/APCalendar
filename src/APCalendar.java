@@ -3,12 +3,10 @@ public class APCalendar
     /** Returns true if year is a leap year and false otherwise. */
     private static boolean isLeapYear(int year)
     {
-        int yearValue = year % 4;
-        return false;
-        if (yearValue == 0)
-        {
-            return true;
-        }
+        boolean four = year % 4 == 0;
+        boolean hundred = year % 100 == 0;
+        boolean fourhundred = year % 400 == 0;
+        return four && (!hundred || fourhundred);
     }
 
     /** Returns the number of leap years between year1 and year2, inclusive.
@@ -16,7 +14,12 @@ public class APCalendar
      */
     public static int numberOfLeapYears(int year1, int year2)
     {
-        /* to be implemented in part (a) */
+        int count = 0;
+        for (int i= year1; i <= year2; i++)
+        {
+            if (isLeapYear(i)) count++;
+        }
+        return count;
     }
 
     /** Returns the value representing the day of the week for the first day of year,
@@ -24,7 +27,13 @@ public class APCalendar
      */
     private static int firstDayOfYear(int year)
     {
-        /* implementation not shown */
+        int day = 1;
+        for(int i = 1; i < year; i++)
+        {
+            day++;
+            if (isLeapYear(i)) day++;
+        }
+        return day % 7;
     }
 
     /** Returns n, where month, day, and year specify the nth day of the year.
@@ -33,7 +42,21 @@ public class APCalendar
      */
     private static int dayOfYear(int month, int day, int year)
     {
-        /* implementation not shown */
+        int days = 0;
+        if (month > 1) day += 31;
+        if (month > 2) day += 28;
+        if (isLeapYear(year)) days++;
+        if (month > 3) day += 31;
+        if (month > 4) day += 30;
+        if (month > 5) day += 31;
+        if (month > 6) day += 30;
+        if (month > 7) day += 31;
+        if (month > 8) day += 31;
+        if (month > 9) day += 30;
+        if (month > 10) day += 31;
+        if (month > 11) day += 30;
+        days += day;
+        return days;
     }
 
     /** Returns the value representing the day of the week for the given date
@@ -43,7 +66,8 @@ public class APCalendar
      */
     public static int dayOfWeek(int month, int day, int year)
     {
-        /* to be implemented in part (b) */
+        int days = dayOfYear(month, day, year) % 7;
+        return firstDayOfYear(year) + days -1;
     }
 
 }
